@@ -366,26 +366,26 @@ const roleMenuItems = computed(() => {
             ];
         case 'admin_wilayah':
             return [
-                { to: '/admin-wilayah?tab=overview', label: 'Dashboard Wilayah', icon: Home },
-                { to: '/admin-wilayah?tab=umkm', label: 'Manajemen & Verifikasi', icon: MapPin },
-                { to: '/admin-wilayah?tab=growth', label: 'Pertumbuhan & Tindakan', icon: TrendingUp },
-                { to: '/admin-wilayah?tab=mentors', label: 'Manajemen Mentor', icon: Users },
-                { to: '/admin-wilayah?tab=programs', label: 'Program Wilayah', icon: CalendarPlus },
-                { to: '/admin-wilayah?tab=reports', label: 'Stok & Pelaporan', icon: BarChart3 },
+                { to: '/admin-wilayah', label: 'Dashboard Wilayah', icon: Home },
+                { to: '/admin-wilayah/umkm', label: 'Manajemen & Verifikasi', icon: MapPin },
+                { to: '/admin-wilayah/pertumbuhan', label: 'Pertumbuhan & Tindakan', icon: TrendingUp },
+                { to: '/admin-wilayah/mentor', label: 'Manajemen Mentor', icon: Users },
+                { to: '/admin-wilayah/program', label: 'Program Wilayah', icon: CalendarPlus },
+                { to: '/admin-wilayah/laporan', label: 'Stok & Pelaporan', icon: BarChart3 },
             ];
         case 'superadmin':
             return [
-                { to: '/command-center?tab=overview', label: 'National Overview', icon: Building2 },
-                { to: '/command-center?tab=intelligence', label: 'Analisis Pertumbuhan', icon: TrendingUp },
-                { to: '/command-center?tab=ai', label: 'Analisis & Rekomendasi', icon: Sparkles },
-                { to: '/command-center?tab=actions', label: 'Action Center', icon: ShieldAlert },
-                { to: '/command-center?tab=monitoring', label: 'UMKM Registry', icon: Layers },
-                { to: '/command-center?tab=regions', label: 'Regional Comparison', icon: Compass },
-                { to: '/command-center?tab=mentors', label: 'Mentor Performance', icon: Users },
-                { to: '/command-center?tab=programs', label: 'National Programs', icon: Award },
-                { to: '/command-center?tab=commerce', label: 'Commerce & Website', icon: Globe },
-                { to: '/command-center?tab=users', label: 'User, Role & Audit', icon: UserCheck },
-                { to: '/command-center?tab=form', label: 'Form Builder', icon: Sliders },
+                { to: '/command-center', label: 'National Overview', icon: Building2 },
+                { to: '/command-center/pertumbuhan', label: 'Analisis Pertumbuhan', icon: TrendingUp },
+                { to: '/command-center/rekomendasi', label: 'Analisis & Rekomendasi', icon: Sparkles },
+                { to: '/command-center/tindakan', label: 'Action Center', icon: ShieldAlert },
+                { to: '/command-center/registry', label: 'UMKM Registry', icon: Layers },
+                { to: '/command-center/wilayah', label: 'Regional Comparison', icon: Compass },
+                { to: '/command-center/mentor', label: 'Mentor Performance', icon: Users },
+                { to: '/command-center/program', label: 'National Programs', icon: Award },
+                { to: '/command-center/commerce', label: 'Commerce & Website', icon: Globe },
+                { to: '/command-center/pengguna', label: 'User, Role & Audit', icon: UserCheck },
+                { to: '/command-center/formulir', label: 'Form Builder', icon: Sliders },
             ];
         case 'mentor':
             return [

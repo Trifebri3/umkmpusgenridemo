@@ -29,8 +29,26 @@ const BuddyAiView = () => import('./views/public/ai/BuddyAiView.vue');
 const LaporanAiView = () => import('./views/public/ai/LaporanAiView.vue');
 const MapExplorerView = () => import('./views/public/MapExplorerView.vue');
 const StoriesView = () => import('./views/public/StoriesView.vue');
-const WilayahDashboardView = () => import('./views/admin-wilayah/WilayahDashboardView.vue');
-const AdminCenterView = () => import('./views/superadmin/AdminCenterView.vue');
+// Dedicated Admin Wilayah Views
+const WilayahOverviewView = () => import('./views/admin-wilayah/WilayahOverviewView.vue');
+const WilayahUmkmView = () => import('./views/admin-wilayah/WilayahUmkmView.vue');
+const WilayahGrowthView = () => import('./views/admin-wilayah/WilayahGrowthView.vue');
+const WilayahMentorsView = () => import('./views/admin-wilayah/WilayahMentorsView.vue');
+const WilayahProgramsView = () => import('./views/admin-wilayah/WilayahProgramsView.vue');
+const WilayahReportsView = () => import('./views/admin-wilayah/WilayahReportsView.vue');
+
+// Dedicated Super Admin Views
+const SuperOverviewView = () => import('./views/superadmin/SuperOverviewView.vue');
+const SuperIntelligenceView = () => import('./views/superadmin/SuperIntelligenceView.vue');
+const SuperRecommendationView = () => import('./views/superadmin/SuperRecommendationView.vue');
+const SuperActionsView = () => import('./views/superadmin/SuperActionsView.vue');
+const SuperRegistryView = () => import('./views/superadmin/SuperRegistryView.vue');
+const SuperRegionsView = () => import('./views/superadmin/SuperRegionsView.vue');
+const SuperMentorsView = () => import('./views/superadmin/SuperMentorsView.vue');
+const SuperProgramsView = () => import('./views/superadmin/SuperProgramsView.vue');
+const SuperCommerceView = () => import('./views/superadmin/SuperCommerceView.vue');
+const SuperUsersView = () => import('./views/superadmin/SuperUsersView.vue');
+const SuperFormBuilderView = () => import('./views/superadmin/SuperFormBuilderView.vue');
 const MentorCenterView = () => import('./views/mentor/MentorCenterView.vue');
 const MitraDashboardView = () => import('./views/mitra/MitraDashboardView.vue');
 const MarketplaceView = () => import('./views/buyer/MarketplaceView.vue');
@@ -99,21 +117,26 @@ const routes = [
     { path: '/dasbor-umkm/ai/buddy', component: BuddyAiView, meta: { requiresAuth: true, allowedRoles: ['public'], layout: 'dashboard', pageTitle: 'Set Up Buddy AI' } },
     { path: '/dasbor-umkm/ai/laporan-smart', component: LaporanAiView, meta: { requiresAuth: true, allowedRoles: ['public'], layout: 'dashboard', pageTitle: 'AI Laporan Smart & Auto' } },
 
-    // 2. Role: Admin Wilayah PUSGENRI (Isolated Dashboard Layout)
-    {
-        path: '/admin-wilayah',
-        name: 'admin-wilayah',
-        component: WilayahDashboardView,
-        meta: { requiresAuth: true, allowedRoles: ['admin_wilayah'], layout: 'dashboard', pageTitle: 'Verifikasi & Monitoring Wilayah' },
-    },
+    // 2. Role: Admin Wilayah PUSGENRI (Dedicated Files per Menu)
+    { path: '/admin-wilayah', name: 'admin-wilayah', component: WilayahOverviewView, meta: { requiresAuth: true, allowedRoles: ['admin_wilayah'], layout: 'dashboard', pageTitle: 'Dashboard Wilayah' } },
+    { path: '/admin-wilayah/umkm', component: WilayahUmkmView, meta: { requiresAuth: true, allowedRoles: ['admin_wilayah'], layout: 'dashboard', pageTitle: 'Manajemen & Verifikasi UMKM' } },
+    { path: '/admin-wilayah/pertumbuhan', component: WilayahGrowthView, meta: { requiresAuth: true, allowedRoles: ['admin_wilayah'], layout: 'dashboard', pageTitle: 'Pertumbuhan & Tindakan' } },
+    { path: '/admin-wilayah/mentor', component: WilayahMentorsView, meta: { requiresAuth: true, allowedRoles: ['admin_wilayah'], layout: 'dashboard', pageTitle: 'Manajemen Mentor Wilayah' } },
+    { path: '/admin-wilayah/program', component: WilayahProgramsView, meta: { requiresAuth: true, allowedRoles: ['admin_wilayah'], layout: 'dashboard', pageTitle: 'Program Wilayah' } },
+    { path: '/admin-wilayah/laporan', component: WilayahReportsView, meta: { requiresAuth: true, allowedRoles: ['admin_wilayah'], layout: 'dashboard', pageTitle: 'Stok & Pelaporan Wilayah' } },
 
-    // 3. Role: Superadmin PUSGENRI Pusat (Isolated Dashboard Layout)
-    {
-        path: '/command-center',
-        name: 'admin-center',
-        component: AdminCenterView,
-        meta: { requiresAuth: true, allowedRoles: ['superadmin'], layout: 'dashboard', pageTitle: 'Command Center Nasional' },
-    },
+    // 3. Role: Superadmin PUSGENRI Pusat (Dedicated Files per Menu)
+    { path: '/command-center', name: 'admin-center', component: SuperOverviewView, meta: { requiresAuth: true, allowedRoles: ['superadmin'], layout: 'dashboard', pageTitle: 'National Overview' } },
+    { path: '/command-center/pertumbuhan', component: SuperIntelligenceView, meta: { requiresAuth: true, allowedRoles: ['superadmin'], layout: 'dashboard', pageTitle: 'Analisis Pertumbuhan' } },
+    { path: '/command-center/rekomendasi', component: SuperRecommendationView, meta: { requiresAuth: true, allowedRoles: ['superadmin'], layout: 'dashboard', pageTitle: 'Analisis & Rekomendasi' } },
+    { path: '/command-center/tindakan', component: SuperActionsView, meta: { requiresAuth: true, allowedRoles: ['superadmin'], layout: 'dashboard', pageTitle: 'Action Center' } },
+    { path: '/command-center/registry', component: SuperRegistryView, meta: { requiresAuth: true, allowedRoles: ['superadmin'], layout: 'dashboard', pageTitle: 'UMKM Registry' } },
+    { path: '/command-center/wilayah', component: SuperRegionsView, meta: { requiresAuth: true, allowedRoles: ['superadmin'], layout: 'dashboard', pageTitle: 'Regional Comparison' } },
+    { path: '/command-center/mentor', component: SuperMentorsView, meta: { requiresAuth: true, allowedRoles: ['superadmin'], layout: 'dashboard', pageTitle: 'Mentor Performance' } },
+    { path: '/command-center/program', component: SuperProgramsView, meta: { requiresAuth: true, allowedRoles: ['superadmin'], layout: 'dashboard', pageTitle: 'National Programs' } },
+    { path: '/command-center/commerce', component: SuperCommerceView, meta: { requiresAuth: true, allowedRoles: ['superadmin'], layout: 'dashboard', pageTitle: 'Commerce & Website' } },
+    { path: '/command-center/pengguna', component: SuperUsersView, meta: { requiresAuth: true, allowedRoles: ['superadmin'], layout: 'dashboard', pageTitle: 'User, Role & Audit' } },
+    { path: '/command-center/formulir', component: SuperFormBuilderView, meta: { requiresAuth: true, allowedRoles: ['superadmin'], layout: 'dashboard', pageTitle: 'Form Builder' } },
 
     // 4. Role: Mentor (Isolated Dashboard Layout)
     {
