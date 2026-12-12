@@ -202,7 +202,7 @@
                 </router-link>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+            <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
                 <ProductCard
                     v-for="product in displayedProducts"
                     :key="product.id"

@@ -9,7 +9,7 @@
 
         <!-- ISOLATED ROLE SIDEBAR -->
         <aside
-            class="fixed lg:static inset-y-0 left-0 z-50 w-68 bg-[#123D29] text-white flex flex-col justify-between transition-transform duration-200 lg:translate-x-0 shrink-0"
+            class="fixed lg:static inset-y-0 left-0 z-50 w-72 lg:w-68 bg-[#123D29] text-white flex flex-col justify-between transition-transform duration-200 lg:translate-x-0 shrink-0 overflow-y-auto"
             :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'"
         >
             <div class="p-5 space-y-6">
@@ -238,6 +238,12 @@ import {
     Award,
     TrendingUp,
     BadgeCheck,
+    ShieldAlert,
+    Activity,
+    Layers,
+    Compass,
+    UserCheck,
+    Sliders,
 } from 'lucide-vue-next';
 import { store, logoutApi, persistState, showToast } from '../store/ecosystem';
 
@@ -257,7 +263,8 @@ function isMenuActive(to) {
     if (to.includes('?tab=')) {
         const [path, queryPart] = to.split('?tab=');
         const [tabVal, rest] = queryPart.split('&');
-        const currentTab = route.query.tab || 'beranda';
+        const defaultTab = path === '/dasbor-umkm' ? 'beranda' : 'overview';
+        const currentTab = route.query.tab || defaultTab;
         if (rest) {
             const [k, v] = rest.split('=');
             return route.path === path && currentTab === tabVal && route.query[k] === v;
@@ -359,11 +366,26 @@ const roleMenuItems = computed(() => {
             ];
         case 'admin_wilayah':
             return [
-                { to: '/admin-wilayah', label: 'Verifikasi Wilayah', icon: MapPin },
+                { to: '/admin-wilayah?tab=overview', label: 'Dashboard Wilayah', icon: Home },
+                { to: '/admin-wilayah?tab=umkm', label: 'Manajemen & Verifikasi', icon: MapPin },
+                { to: '/admin-wilayah?tab=growth', label: 'Pertumbuhan & Tindakan', icon: TrendingUp },
+                { to: '/admin-wilayah?tab=mentors', label: 'Manajemen Mentor', icon: Users },
+                { to: '/admin-wilayah?tab=programs', label: 'Program Wilayah', icon: CalendarPlus },
+                { to: '/admin-wilayah?tab=reports', label: 'Stok & Pelaporan', icon: BarChart3 },
             ];
         case 'superadmin':
             return [
-                { to: '/command-center', label: 'Command Center Nasional', icon: Building2 },
+                { to: '/command-center?tab=overview', label: 'National Overview', icon: Building2 },
+                { to: '/command-center?tab=intelligence', label: 'UMKM Intelligence', icon: TrendingUp },
+                { to: '/command-center?tab=ai', label: 'AI Intelligence', icon: Sparkles },
+                { to: '/command-center?tab=actions', label: 'Action Center', icon: ShieldAlert },
+                { to: '/command-center?tab=monitoring', label: 'UMKM Registry', icon: Layers },
+                { to: '/command-center?tab=regions', label: 'Regional Comparison', icon: Compass },
+                { to: '/command-center?tab=mentors', label: 'Mentor Performance', icon: Users },
+                { to: '/command-center?tab=programs', label: 'National Programs', icon: Award },
+                { to: '/command-center?tab=commerce', label: 'Commerce & Website', icon: Globe },
+                { to: '/command-center?tab=users', label: 'User, Role & Audit', icon: UserCheck },
+                { to: '/command-center?tab=form', label: 'Form Builder', icon: Sliders },
             ];
         case 'mentor':
             return [

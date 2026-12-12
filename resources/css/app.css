@@ -23,6 +23,11 @@
         background-color: #F8FAF7;
         color: #202820;
         scroll-behavior: smooth;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+        overflow-x: hidden;
     }
 
     h1, h2, h3, h4, .font-display {

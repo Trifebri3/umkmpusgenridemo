@@ -1,17 +1,14 @@
 <template>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-6">
-        <!-- Header -->
+        <!-- Regional Command Header -->
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div>
                 <span class="px-3 py-1 rounded-full bg-[#EBF4FC] text-sky-900 text-xs font-bold">
-                    Portal Koordinator Wilayah PUSGENRI
+                    Regional Command • Koordinator Wilayah PUSGENRI
                 </span>
                 <h1 class="font-display font-bold text-2xl sm:text-3xl text-[#202820] mt-2">
-                    Manajemen & Verifikasi Wilayah {{ selectedRegion }}
+                    Wilayah {{ selectedRegion }} — {{ pageSubtitle }}
                 </h1>
-                <p class="text-sm text-[#69736A] mt-0.5">
-                    Periksa formulir pendaftaran, verifikasi lokasi toko, tugaskan mentor, dan pantau performa UMKM di wilayah Anda.
-                </p>
             </div>
 
             <div class="flex flex-wrap items-center gap-2.5">
@@ -31,58 +28,80 @@
                     @click="exportRegionalCsv"
                     class="px-4 py-2.5 rounded-xl bg-[#164B32] hover:bg-[#2D7A4A] text-white text-xs sm:text-sm font-semibold cursor-pointer"
                 >
-                    Unduh Laporan Wilayah (CSV)
+                    Ekspor Laporan Wilayah (CSV)
                 </button>
             </div>
         </div>
 
-        <!-- 4 Regional KPI Cards -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="bg-[#EBF7EE] rounded-2xl border border-[#CBE7D2] p-5">
-                <div class="text-xs font-semibold text-[#164B32]">Total UMKM Wilayah {{ selectedRegion }}</div>
-                <div class="font-display font-extrabold text-3xl text-[#164B32] mt-1">{{ regionUmkms.length }}</div>
-                <div class="text-xs text-[#2D7A4A] mt-1">{{ provincesInRegion.length }} provinsi terjangkau</div>
+        <!-- TAB 1: DASHBOARD WILAYAH (OVERVIEW) -->
+        <div v-if="activeTab === 'overview'" class="space-y-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-[#EBF7EE] rounded-2xl border border-[#CBE7D2] p-4">
+                    <div class="text-xs font-semibold text-[#164B32]">Total UMKM Binaan</div>
+                    <div class="font-display font-extrabold text-3xl text-[#164B32] mt-1">{{ regionUmkms.length }}</div>
+                    <div class="text-[11px] text-[#2D7A4A] mt-1">{{ provincesInRegion.length }} provinsi aktif</div>
+                </div>
+                <div class="bg-[#EBF4FC] rounded-2xl border border-[#CBE0F5] p-4">
+                    <div class="text-xs font-semibold text-sky-900">UMKM Aktif & Terverifikasi</div>
+                    <div class="font-display font-extrabold text-3xl text-sky-950 mt-1">{{ verifiedInRegion }}</div>
+                    <div class="text-[11px] text-sky-800 mt-1">{{ Math.round((verifiedInRegion / Math.max(1, regionUmkms.length)) * 100) }}% terverifikasi</div>
+                </div>
+                <div class="bg-[#FEF5E7] rounded-2xl border border-[#F9DFB8] p-4">
+                    <div class="text-xs font-semibold text-amber-900">Perlu Perhatian / Verifikasi</div>
+                    <div class="font-display font-extrabold text-3xl text-amber-950 mt-1">{{ attentionCount }}</div>
+                    <div class="text-[11px] text-amber-800 mt-1">Butuh verifikasi / pendampingan</div>
+                </div>
+                <div class="bg-[#F4EEFB] rounded-2xl border border-[#E0D1F5] p-4">
+                    <div class="text-xs font-semibold text-purple-900">UMKM Berkembang Pesat</div>
+                    <div class="font-display font-extrabold text-3xl text-purple-950 mt-1">{{ fastGrowingCount }}</div>
+                    <div class="text-[11px] text-purple-800 mt-1">Skor pertumbuhan ≥ 80%</div>
+                </div>
+                <div class="bg-white rounded-2xl border border-[#E6ECE6] p-4">
+                    <div class="text-xs font-semibold text-[#69736A]">Total Produk Wilayah</div>
+                    <div class="font-display font-extrabold text-2xl text-[#202820] mt-1">{{ regionProducts.length }}</div>
+                </div>
+                <div class="bg-white rounded-2xl border border-[#E6ECE6] p-4">
+                    <div class="text-xs font-semibold text-[#69736A]">Total Transaksi Wilayah</div>
+                    <div class="font-display font-extrabold text-2xl text-[#202820] mt-1">{{ regionOrders.length }}</div>
+                </div>
+                <div class="bg-white rounded-2xl border border-[#E6ECE6] p-4">
+                    <div class="text-xs font-semibold text-[#69736A]">Total Omzet (Simulasi)</div>
+                    <div class="font-display font-extrabold text-xl text-[#164B32] mt-1">{{ formatRupiah(regionGmv) }}</div>
+                </div>
+                <div class="bg-white rounded-2xl border border-[#E6ECE6] p-4">
+                    <div class="text-xs font-semibold text-[#69736A]">Mentor Bertugas</div>
+                    <div class="font-display font-extrabold text-2xl text-[#202820] mt-1">{{ mentorStats.length }}</div>
+                </div>
             </div>
-            <div class="bg-[#EBF4FC] rounded-2xl border border-[#CBE0F5] p-5">
-                <div class="text-xs font-semibold text-sky-900">Sudah Terverifikasi</div>
-                <div class="font-display font-extrabold text-3xl text-sky-950 mt-1">{{ verifiedInRegion }}</div>
-                <div class="text-xs text-sky-800 mt-1">Aktif di marketplace & website</div>
-            </div>
-            <div class="bg-[#FEF5E7] rounded-2xl border border-[#F9DFB8] p-5">
-                <div class="text-xs font-semibold text-amber-900">Menunggu / Perlu Pendampingan</div>
-                <div class="font-display font-extrabold text-3xl text-amber-950 mt-1">{{ attentionCount }}</div>
-                <div class="text-xs text-amber-800 mt-1">Prioritas tindak lanjut</div>
-            </div>
-            <div class="bg-[#F4EEFB] rounded-2xl border border-[#E0D1F5] p-5">
-                <div class="text-xs font-semibold text-purple-900">Sudah Punya Mentor</div>
-                <div class="font-display font-extrabold text-3xl text-purple-950 mt-1">{{ mentoredCount }}</div>
-                <div class="text-xs text-purple-800 mt-1">Dalam pendampingan aktif</div>
+
+            <!-- Regional Growth Chart + Map Preview -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-5 bg-white rounded-3xl border border-[#E6ECE6] p-6 space-y-4">
+                    <div>
+                        <h2 class="font-display font-bold text-lg text-[#202820]">Grafik Pertumbuhan Bulanan</h2>
+                        <p class="text-xs text-[#69736A]">Perkembangan omzet & keaktifan wilayah {{ selectedRegion }} (Simulasi)</p>
+                    </div>
+                    <div class="h-48 flex items-end gap-3 pt-4">
+                        <div v-for="b in regionalTrend" :key="b.label" class="flex-1 flex flex-col items-center gap-1.5">
+                            <span class="text-[10px] font-bold text-[#164B32]">{{ b.val }}</span>
+                            <div class="w-full rounded-t-xl bg-gradient-to-t from-[#164B32] to-[#3B945E]" :style="{ height: b.pct + '%' }"></div>
+                            <span class="text-[11px] text-[#69736A]">{{ b.label }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7">
+                    <IndonesiaMap
+                        :umkms="regionUmkms"
+                        @open-explorer="() => $router.push('/peta')"
+                        @open-umkm="(u) => (inspectUmkm = u)"
+                    />
+                </div>
             </div>
         </div>
 
-        <!-- Sub-view Tabs -->
-        <div class="flex flex-wrap gap-2">
-            <button
-                type="button"
-                @click="activeSubTab = 'list'"
-                class="px-4 py-2 rounded-xl text-xs font-bold cursor-pointer transition-colors"
-                :class="activeSubTab === 'list' ? 'bg-[#164B32] text-white' : 'bg-white border border-[#E6ECE6] text-[#202820]'"
-            >
-                Verifikasi & Penugasan Mentor ({{ filteredUmkms.length }})
-            </button>
-            <button
-                type="button"
-                @click="activeSubTab = 'stock'"
-                class="px-4 py-2 rounded-xl text-xs font-bold cursor-pointer transition-colors"
-                :class="activeSubTab === 'stock' ? 'bg-[#164B32] text-white' : 'bg-white border border-[#E6ECE6] text-[#202820]'"
-            >
-                Monitoring Stok & Produk Wilayah ({{ regionProducts.length }})
-            </button>
-        </div>
-
-        <!-- TAB 1: VERIFICATION & MENTOR ASSIGNMENT -->
-        <div v-if="activeSubTab === 'list'" class="bg-white rounded-3xl border border-[#E6ECE6] p-5 sm:p-6 space-y-4">
-            <!-- Filters -->
+        <!-- TAB 2: MANAJEMEN & VERIFIKASI UMKM -->
+        <div v-if="activeTab === 'umkm'" class="bg-white rounded-3xl border border-[#E6ECE6] p-5 sm:p-6 space-y-4">
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <input
                     v-model="searchQuery"
@@ -102,7 +121,6 @@
                 </select>
             </div>
 
-            <!-- UMKM Cards -->
             <div class="space-y-3">
                 <div
                     v-for="u in visibleUmkms"
@@ -134,7 +152,7 @@
                             @click="inspectUmkm = u"
                             class="px-3.5 py-2 rounded-xl border border-[#D8E2D8] bg-white hover:bg-[#E6F0E6] text-xs font-semibold text-[#202820] cursor-pointer"
                         >
-                            Periksa Berkas & Lokasi
+                            Detail & Validasi
                         </button>
 
                         <select
@@ -152,7 +170,7 @@
                             @click="setVerification(u, 'Terverifikasi')"
                             class="px-4 py-2 rounded-xl bg-[#164B32] text-white text-xs font-semibold cursor-pointer"
                         >
-                            Verifikasi UMKM
+                            Verifikasi
                         </button>
                         <button
                             v-else
@@ -176,9 +194,142 @@
             </button>
         </div>
 
-        <!-- TAB 2: REGIONAL STOCK & PRODUCTS MONITORING -->
-        <div v-if="activeSubTab === 'stock'" class="bg-white rounded-3xl border border-[#E6ECE6] p-6 space-y-4">
-            <h2 class="font-display font-bold text-lg text-[#202820]">Stok & Produk di Wilayah {{ selectedRegion }}</h2>
+        <!-- TAB 3: MONITORING PERTUMBUHAN & REKOMENDASI TINDAKAN -->
+        <div v-if="activeTab === 'growth'" class="space-y-6">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-[#EBF7EE] rounded-2xl border border-[#CBE7D2] p-4">
+                    <div class="text-xs font-semibold text-[#164B32]">Tumbuh Pesat (≥80%)</div>
+                    <div class="font-display font-extrabold text-2xl text-[#164B32] mt-1">{{ fastGrowingCount }}</div>
+                </div>
+                <div class="bg-[#EBF4FC] rounded-2xl border border-[#CBE0F5] p-4">
+                    <div class="text-xs font-semibold text-sky-900">Tumbuh Stabil (60–79%)</div>
+                    <div class="font-display font-extrabold text-2xl text-sky-950 mt-1">{{ stableGrowingCount }}</div>
+                </div>
+                <div class="bg-[#FEF5E7] rounded-2xl border border-[#F9DFB8] p-4">
+                    <div class="text-xs font-semibold text-amber-900">Belum Berkembang (&lt;60%)</div>
+                    <div class="font-display font-extrabold text-2xl text-amber-950 mt-1">{{ slowGrowingCount }}</div>
+                </div>
+                <div class="bg-[#FBEAE9] rounded-2xl border border-[#F5D2D0] p-4">
+                    <div class="text-xs font-semibold text-rose-900">Butuh Intervensi Khusus</div>
+                    <div class="font-display font-extrabold text-2xl text-rose-950 mt-1">{{ attentionCount }}</div>
+                </div>
+            </div>
+
+            <!-- Rekomendasi Tindakan Wilayah -->
+            <div class="bg-white rounded-3xl border border-[#E6ECE6] p-6 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h2 class="font-display font-bold text-lg text-[#202820]">Daftar Rekomendasi & Tugas Tindak Lanjut Wilayah</h2>
+                        <p class="text-xs text-[#69736A]">Temuan otomatis beserta tindakan, penanggung jawab (PIC), tenggat waktu, dan status.</p>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <div
+                        v-for="task in actionTasks"
+                        :key="task.id"
+                        class="p-4 rounded-2xl border border-[#E6ECE6] bg-[#F8FAF7] flex flex-col md:flex-row md:items-center justify-between gap-4"
+                    >
+                        <div class="space-y-1">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900">
+                                    Temuan: {{ task.finding }}
+                                </span>
+                                <span class="text-xs text-[#69736A]">Tenggat: {{ task.deadline }}</span>
+                            </div>
+                            <div class="font-display font-bold text-sm text-[#202820]">Tindakan: {{ task.action }}</div>
+                            <div class="text-xs text-[#2D7A4A]">PIC: {{ task.pic }}</div>
+                        </div>
+
+                        <button
+                            type="button"
+                            @click="task.done = !task.done; showToast(task.done ? 'Tindak lanjut ditandai selesai.' : 'Status dikembalikan ke proses.')"
+                            class="px-4 py-2 rounded-xl text-xs font-bold shrink-0 cursor-pointer transition-colors"
+                            :class="task.done ? 'bg-[#164B32] text-white' : 'bg-white border border-[#D8E2D8] text-[#202820]'"
+                        >
+                            {{ task.done ? 'Selesai ✓' : 'Tandai Selesai' }}
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 4: MANAJEMEN MENTOR WILAYAH -->
+        <div v-if="activeTab === 'mentors'" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div v-for="m in mentorStats" :key="m.email" class="bg-white rounded-3xl border border-[#E6ECE6] p-6 space-y-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-full bg-[#164B32] text-white font-display font-bold flex items-center justify-center">
+                        {{ m.name.slice(0, 2).toUpperCase() }}
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-base text-[#202820]">{{ m.name }}</h3>
+                        <p class="text-xs text-[#69736A]">{{ m.email }}</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 text-xs">
+                    <div class="p-3 rounded-xl bg-[#EBF7EE]">
+                        <div class="text-[#164B32]">UMKM Didampingi</div>
+                        <div class="font-display font-extrabold text-xl text-[#164B32]">{{ m.count }}</div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-[#EBF4FC]">
+                        <div class="text-sky-900">Rata-rata Progres</div>
+                        <div class="font-display font-extrabold text-xl text-sky-950">{{ m.avgProgress }}%</div>
+                    </div>
+                </div>
+
+                <div class="text-xs text-[#69736A]">
+                    Kinerja Pendampingan: <strong class="text-[#164B32]">Sangat Aktif</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 5: PROGRAM & KEGIATAN WILAYAH -->
+        <div v-if="activeTab === 'programs'" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <form @submit.prevent="addRegionalProgram" class="lg:col-span-5 bg-white rounded-3xl border border-[#E6ECE6] p-6 space-y-4 h-fit">
+                <h2 class="font-display font-bold text-lg text-[#164B32]">Buat Program / Pelatihan Wilayah</h2>
+                <div>
+                    <label class="block text-xs font-semibold mb-1">Nama Kegiatan</label>
+                    <input v-model="progForm.title" required type="text" placeholder="Contoh: Workshop Foto Produk & Digitalisasi" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8E2D8] text-sm" />
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1">Jenis Program</label>
+                    <select v-model="progForm.type" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8E2D8] text-sm">
+                        <option value="Pelatihan UMKM">Pelatihan UMKM</option>
+                        <option value="Workshop Digitalisasi">Workshop Digitalisasi</option>
+                        <option value="Business Matching Daerah">Business Matching Daerah</option>
+                        <option value="Asesmen Lapangan">Asesmen Lapangan</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1">Jadwal & Lokasi</label>
+                    <input v-model="progForm.schedule" required type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8E2D8] text-sm" />
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-[#164B32] text-white text-sm font-semibold cursor-pointer">
+                    Terbitkan Program Wilayah
+                </button>
+            </form>
+
+            <div class="lg:col-span-7 space-y-3">
+                <div v-for="p in regionalPrograms" :key="p.id" class="bg-white rounded-2xl border border-[#E6ECE6] p-5 flex items-center justify-between gap-4">
+                    <div>
+                        <span class="px-2.5 py-0.5 rounded-full bg-[#E6F0E6] text-[#164B32] text-[11px] font-bold">{{ p.type }}</span>
+                        <h3 class="font-display font-bold text-base text-[#202820] mt-1.5">{{ p.title }}</h3>
+                        <p class="text-xs text-[#69736A] mt-0.5">{{ p.schedule }} • {{ p.participants }} UMKM terdaftar</p>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-[#EBF7EE] text-[#164B32] text-xs font-bold shrink-0">Aktif</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 6: STOK & PELAPORAN WILAYAH -->
+        <div v-if="activeTab === 'reports'" class="bg-white rounded-3xl border border-[#E6ECE6] p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="font-display font-bold text-lg text-[#202820]">Monitoring Stok & Produk Wilayah {{ selectedRegion }}</h2>
+                <button type="button" @click="exportRegionalCsv" class="px-4 py-2 rounded-xl bg-[#164B32] text-white text-xs font-semibold cursor-pointer">
+                    Unduh Laporan CSV
+                </button>
+            </div>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 <div v-for="p in regionProducts" :key="p.id" class="p-4 rounded-2xl border border-[#E6ECE6] bg-[#F8FAF7] flex items-center gap-3.5">
                     <img :src="p.image" :alt="p.name" class="w-16 h-16 rounded-xl object-cover shrink-0" />
@@ -200,7 +351,7 @@
                 <div class="relative z-10 w-full max-w-lg bg-white h-full shadow-2xl p-6 overflow-y-auto space-y-5">
                     <div class="flex items-center justify-between pb-4 border-b border-[#E6ECE6]">
                         <div>
-                            <span class="text-xs font-bold text-[#2D7A4A]">Pemeriksaan Verifikasi Wilayah</span>
+                            <span class="text-xs font-bold text-[#2D7A4A]">Profil Lengkap & Validasi Wilayah</span>
                             <h3 class="font-display font-bold text-xl text-[#202820]">{{ inspectUmkm.name }}</h3>
                         </div>
                         <button type="button" @click="inspectUmkm = null" class="p-2 rounded-full hover:bg-[#F8FAF7] cursor-pointer">
@@ -226,30 +377,27 @@
                         </div>
                     </div>
 
-                    <div v-if="Object.keys(inspectUmkm.customFormAnswers || {}).length > 0" class="space-y-2">
-                        <h4 class="font-display font-bold text-sm text-[#202820]">Jawaban Formulir Verifikasi</h4>
-                        <div v-for="(val, key) in inspectUmkm.customFormAnswers" :key="key" class="p-3 rounded-xl bg-[#F8FAF7] text-xs">
-                            <div class="text-[#69736A] uppercase text-[10px] font-bold">{{ key.replace(/_/g, ' ') }}</div>
-                            <div class="font-semibold text-[#202820] mt-0.5">{{ val || '-' }}</div>
-                        </div>
+                    <div>
+                        <label class="block text-xs font-bold text-[#202820] mb-1">Catatan Evaluasi / Verifikasi Wilayah</label>
+                        <textarea v-model="evalNote" rows="2" placeholder="Tulis catatan hasil validasi atau permintaan perbaikan..." class="w-full px-3.5 py-2 rounded-xl border border-[#D8E2D8] text-xs"></textarea>
                     </div>
 
-                    <div class="pt-3 flex gap-2.5">
+                    <div class="pt-3 flex flex-wrap gap-2.5">
                         <button
                             v-if="inspectUmkm.status !== 'Terverifikasi'"
                             type="button"
                             @click="setVerification(inspectUmkm, 'Terverifikasi'); inspectUmkm = null"
                             class="flex-1 py-3 rounded-xl bg-[#164B32] text-white text-xs font-bold cursor-pointer"
                         >
-                            Setujui & Verifikasi Sekarang
+                            Setujui & Verifikasi
                         </button>
-                        <a
-                            :href="`/toko/${inspectUmkm.id}`"
-                            target="_blank"
-                            class="flex-1 py-3 rounded-xl border border-[#D8E2D8] text-center text-xs font-bold text-[#202820]"
+                        <button
+                            type="button"
+                            @click="setVerification(inspectUmkm, 'Perlu Pendampingan'); inspectUmkm = null"
+                            class="flex-1 py-3 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 text-xs font-bold cursor-pointer"
                         >
-                            Buka Website Toko ↗
-                        </a>
+                            Minta Perbaikan / Dampingi
+                        </button>
                     </div>
                 </div>
             </div>
@@ -258,17 +406,31 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue';
+import { ref, reactive, computed } from 'vue';
+import { useRoute } from 'vue-router';
 import { X } from 'lucide-vue-next';
-import { store, showToast, persistState } from '../../store/ecosystem';
+import { store, formatRupiah, showToast, persistState } from '../../store/ecosystem';
+import IndonesiaMap from '../../components/IndonesiaMap.vue';
 
+const route = useRoute();
+const activeTab = computed(() => String(route.query.tab || 'overview'));
 const selectedRegion = ref(store.currentUser.region || 'Jawa');
-const activeSubTab = ref('list');
 const searchQuery = ref('');
 const provinceFilter = ref('Semua');
 const statusFilter = ref('Semua');
 const showLimit = ref(12);
 const inspectUmkm = ref(null);
+const evalNote = ref('');
+
+const pageTitles = {
+    overview: 'Dashboard Wilayah',
+    umkm: 'Manajemen & Verifikasi UMKM',
+    growth: 'Monitoring Pertumbuhan & Tindakan',
+    mentors: 'Manajemen Mentor Wilayah',
+    programs: 'Program & Kegiatan Wilayah',
+    reports: 'Stok & Pelaporan Wilayah',
+};
+const pageSubtitle = computed(() => pageTitles[activeTab.value] || 'Dashboard Wilayah');
 
 const mentorOptions = [
     { email: 'mentor@pusgenri.id', name: 'Dr. Hendra Kusuma' },
@@ -280,7 +442,23 @@ const regionUmkms = computed(() => store.umkms.filter((u) => u.region === select
 const provincesInRegion = computed(() => [...new Set(regionUmkms.value.map((u) => u.province))]);
 const verifiedInRegion = computed(() => regionUmkms.value.filter((u) => u.status === 'Terverifikasi').length);
 const attentionCount = computed(() => regionUmkms.value.length - verifiedInRegion.value);
-const mentoredCount = computed(() => regionUmkms.value.filter((u) => Boolean(u.assignedMentorEmail)).length);
+const fastGrowingCount = computed(() => regionUmkms.value.filter((u) => u.mentorshipProgress >= 80).length);
+const stableGrowingCount = computed(() => regionUmkms.value.filter((u) => u.mentorshipProgress >= 60 && u.mentorshipProgress < 80).length);
+const slowGrowingCount = computed(() => regionUmkms.value.filter((u) => u.mentorshipProgress < 60).length);
+
+const regionUmkmIds = computed(() => new Set(regionUmkms.value.map((u) => u.id)));
+const regionProducts = computed(() => store.products.filter((p) => regionUmkmIds.value.has(p.umkmId)));
+const regionOrders = computed(() => store.orders.filter((o) => regionUmkmIds.value.has(o.umkmId)));
+const regionGmv = computed(() => regionOrders.value.reduce((s, o) => s + o.total, 0));
+
+const regionalTrend = [
+    { label: 'Jul', val: '12jt', pct: 40 },
+    { label: 'Agu', val: '15jt', pct: 52 },
+    { label: 'Sep', val: '18jt', pct: 64 },
+    { label: 'Okt', val: '21jt', pct: 75 },
+    { label: 'Nov', val: '25jt', pct: 88 },
+    { label: 'Des', val: '29jt', pct: 100 },
+];
 
 const filteredUmkms = computed(() => {
     return regionUmkms.value.filter((u) => {
@@ -293,13 +471,39 @@ const filteredUmkms = computed(() => {
         return true;
     });
 });
-
 const visibleUmkms = computed(() => filteredUmkms.value.slice(0, showLimit.value));
 
-const regionProducts = computed(() => {
-    const umkmIds = new Set(regionUmkms.value.map((u) => u.id));
-    return store.products.filter((p) => umkmIds.has(p.umkmId));
-});
+const mentorStats = computed(() =>
+    mentorOptions.map((m) => {
+        const list = regionUmkms.value.filter((u) => u.assignedMentorEmail === m.email);
+        const avg = list.length ? Math.round(list.reduce((s, u) => s + u.mentorshipProgress, 0) / list.length) : 0;
+        return { ...m, count: list.length, avgProgress: avg };
+    })
+);
+
+const actionTasks = ref([
+    { id: 't1', finding: 'Stok produk unggulan menipis (< 5 unit)', action: 'Pendampingan manajemen persediaan & jadwal produksi', pic: 'Dr. Hendra Kusuma', deadline: '20 Des 2026', done: false },
+    { id: 't2', finding: 'Beberapa UMKM belum melengkapi legalitas PIRT', action: 'Workshop pendampingan OSS & PIRT gratis', pic: 'Bapak Dimas Prasetyo', deadline: '24 Des 2026', done: false },
+    { id: 't3', finding: 'Foto produk perlu ditingkatkan kualitasnya', action: 'Pelatihan fotografi produk menggunakan smartphone', pic: 'Ibu Sari Wulandari', deadline: '28 Des 2026', done: true },
+]);
+
+const progForm = reactive({ title: '', type: 'Pelatihan UMKM', schedule: 'Sabtu, 27 Des 2026 • Aula Wilayah' });
+const regionalPrograms = ref([
+    { id: 'pr1', title: 'Workshop Digitalisasi & Website Toko Mandiri', type: 'Workshop Digitalisasi', schedule: '21 Des 2026 • Online & Offline', participants: 34 },
+    { id: 'pr2', title: 'Temu Bisnis Produk Agroforestri Wilayah', type: 'Business Matching Daerah', schedule: '05 Jan 2027 • Gedung Dinas', participants: 18 },
+]);
+
+function addRegionalProgram() {
+    regionalPrograms.value.unshift({
+        id: 'pr-' + Date.now(),
+        title: progForm.title,
+        type: progForm.type,
+        schedule: progForm.schedule,
+        participants: 0,
+    });
+    progForm.title = '';
+    showToast('Program wilayah berhasil diterbitkan!');
+}
 
 async function assignMentor(umkm, mentorEmail) {
     const m = mentorOptions.find((x) => x.email === mentorEmail);

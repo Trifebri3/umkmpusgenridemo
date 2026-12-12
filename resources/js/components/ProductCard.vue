@@ -49,12 +49,12 @@
         </div>
 
         <!-- Card Body -->
-        <div class="p-3.5 flex-1 flex flex-col justify-between gap-2">
+        <div class="p-2.5 sm:p-3.5 flex-1 flex flex-col justify-between gap-2">
             <div>
-                <p v-if="showUmkm && umkm" class="text-xs font-medium text-[#2D7A4A] truncate mb-0.5">
+                <p v-if="showUmkm && umkm" class="text-[11px] sm:text-xs font-medium text-[#2D7A4A] truncate mb-0.5">
                     {{ umkm.name }} • {{ umkm.province }}
                 </p>
-                <h3 class="font-display font-semibold text-[#202820] text-[15px] leading-snug line-clamp-2 min-h-[2.5rem]">
+                <h3 class="font-display font-semibold text-[#202820] text-[13px] sm:text-[15px] leading-snug line-clamp-2 min-h-[2.25rem] sm:min-h-[2.5rem]">
                     {{ product.name }}
                 </h3>
                 <div class="flex items-center gap-1 mt-1.5 text-xs text-[#69736A]">
@@ -64,12 +64,12 @@
                 </div>
             </div>
 
-            <div class="flex items-end justify-between gap-2 pt-1">
-                <div>
-                    <div v-if="product.originalPrice" class="text-xs text-[#69736A] line-through">
+            <div class="flex items-end justify-between gap-1.5 sm:gap-2 pt-1">
+                <div class="min-w-0">
+                    <div v-if="product.originalPrice" class="text-[11px] sm:text-xs text-[#69736A] line-through">
                         {{ formatRupiah(product.originalPrice) }}
                     </div>
-                    <div class="font-display font-bold text-[#202820] text-base sm:text-[17px]">
+                    <div class="font-display font-bold text-[#202820] text-sm sm:text-[17px] truncate">
                         {{ formatRupiah(product.price) }}
                     </div>
                 </div>
@@ -79,10 +79,10 @@
                     @click.stop="addToCart(product.id, 1)"
                     :disabled="product.stock === 0"
                     :aria-label="`Tambah ${product.name} ke keranjang`"
-                    class="px-3 h-9 rounded-xl bg-[#E6F0E6] hover:bg-[#164B32] text-[#164B32] hover:text-white disabled:bg-gray-200 disabled:text-gray-400 font-semibold text-xs flex items-center gap-1.5 shadow-xs transition-colors shrink-0 cursor-pointer"
+                    class="px-2.5 sm:px-3 h-8 sm:h-9 rounded-xl bg-[#E6F0E6] hover:bg-[#164B32] text-[#164B32] hover:text-white disabled:bg-gray-200 disabled:text-gray-400 font-semibold text-[11px] sm:text-xs flex items-center gap-1 sm:gap-1.5 shadow-xs transition-colors shrink-0 cursor-pointer"
                 >
                     <ShoppingCart class="w-3.5 h-3.5" />
-                    <span>Beli</span>
+                    <span class="hidden sm:inline">Beli</span>
                 </button>
             </div>
         </div>
