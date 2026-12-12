@@ -976,12 +976,54 @@
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
-                            <label class="block text-xs font-semibold text-[#202820] mb-1">Judul Kabar / Artikel Kegiatan</label>
+                            <label class="block text-xs font-semibold text-[#202820] mb-1">Judul Kabar / Artikel Utama</label>
                             <input v-model="siteDraft.articleTitle" type="text" placeholder="Contoh: Panen Raya Bulan Ini" class="w-full px-3.5 py-2 rounded-xl border border-[#D8E2D8] bg-white text-sm" />
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-[#202820] mb-1">Isi Singkat Artikel Kegiatan</label>
+                            <label class="block text-xs font-semibold text-[#202820] mb-1">Isi Singkat Artikel Utama</label>
                             <input v-model="siteDraft.articleBody" type="text" placeholder="Ceritakan promo atau kegiatan terbaru..." class="w-full px-3.5 py-2 rounded-xl border border-[#D8E2D8] bg-white text-sm" />
+                        </div>
+                    </div>
+
+                    <!-- Unggah Artikel Baru ke Halaman Cerita Publik (/cerita) -->
+                    <div class="p-4 rounded-2xl bg-[#F8FAF7] border border-[#D8E2D8] space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <div class="text-xs font-bold text-[#164B32]">Artikel & Kabar Usaha (Tampil di Halaman /cerita)</div>
+                                <p class="text-[11px] text-[#69736A]">Unggah cerita panen, proses produksi, atau kegiatan komunitas agar dibaca pembeli.</p>
+                            </div>
+                            <span class="px-2.5 py-0.5 rounded-full bg-[#E6F0E6] text-[#164B32] text-[10px] font-bold">
+                                {{ siteDraft.articlesList.length }} Artikel
+                            </span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <input v-model="newArticle.title" type="text" placeholder="Judul Artikel Baru..." class="px-3.5 py-2 rounded-xl border border-[#D8E2D8] bg-white text-xs" />
+                            <select v-model="newArticle.category" class="px-3.5 py-2 rounded-xl border border-[#D8E2D8] bg-white text-xs">
+                                <option value="Panen & Produksi">Panen & Produksi</option>
+                                <option value="Cerita Pengrajin">Cerita Pengrajin</option>
+                                <option value="Promo & Kegiatan">Promo & Kegiatan</option>
+                                <option value="Pelestarian Hutan">Pelestarian Hutan</option>
+                            </select>
+                        </div>
+                        <textarea v-model="newArticle.body" rows="2" placeholder="Tulis isi artikel atau cerita kegiatan usaha Anda..." class="w-full px-3.5 py-2 rounded-xl border border-[#D8E2D8] bg-white text-xs"></textarea>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <input type="file" accept="image/*" @change="uploadArticleCover" class="text-[11px] text-[#69736A]" />
+                            <button
+                                type="button"
+                                @click="publishNewArticle"
+                                class="px-4 py-2 rounded-xl bg-[#164B32] hover:bg-[#2D7A4A] text-white text-xs font-semibold cursor-pointer"
+                            >
+                                + Terbitkan Artikel
+                            </button>
+                        </div>
+                        <div v-if="siteDraft.articlesList.length > 0" class="space-y-1.5 pt-1">
+                            <div v-for="(art, idx) in siteDraft.articlesList" :key="art.id || idx" class="p-2.5 rounded-xl bg-white border border-[#E6ECE6] flex items-center justify-between gap-2 text-xs">
+                                <div class="min-w-0">
+                                    <div class="font-bold text-[#202820] truncate">{{ art.title }}</div>
+                                    <div class="text-[10px] text-[#69736A]">{{ art.category }} • {{ art.date }}</div>
+                                </div>
+                                <button type="button" @click="removeArticle(idx)" class="text-rose-700 font-semibold text-[11px] shrink-0 cursor-pointer">Hapus</button>
+                            </div>
                         </div>
                     </div>
 
@@ -1573,6 +1615,7 @@ const siteDraft = reactive({
     storeAddress: existingWc.storeAddress || myUmkm.value.storeAddress || '',
     articleTitle: existingWc.articleTitle || 'Panen Raya & Pengolahan Alami Terbaru',
     articleBody: existingWc.articleBody || 'Produk kami diolah langsung oleh masyarakat lokal dengan menjaga kelestarian hutan.',
+    articlesList: existingWc.articlesList ? [...existingWc.articlesList] : [],
     gallery: existingWc.gallery?.length ? [...existingWc.gallery] : [myUmkm.value.bannerImage, '/images/prod-madu.jpg', '/images/prod-bambu.jpg'],
     videoUrl: existingWc.videoUrl || '',
     featuredTestimonial: existingWc.featuredTestimonial || 'Kualitasnya sangat bagus, kemasan rapi dan pengiriman cepat!',
@@ -1640,6 +1683,54 @@ async function uploadGalleryPhoto(e) {
     }
 }
 
+const newArticle = reactive({
+    title: '',
+    category: 'Panen & Produksi',
+    body: '',
+    cover: '',
+});
+
+async function uploadArticleCover(e) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const fd = new FormData();
+    fd.append('image', file);
+    try {
+        const res = await fetch('/api/upload', { method: 'POST', body: fd });
+        if (!res.ok) throw new Error();
+        const data = await res.json();
+        newArticle.cover = data.url;
+        showToast('Foto sampul artikel berhasil diunggah.');
+    } catch {
+        showToast('Gagal mengunggah sampul artikel.', 'error');
+    }
+}
+
+async function publishNewArticle() {
+    if (!newArticle.title.trim() || !newArticle.body.trim()) {
+        showToast('Mohon isi judul dan isi artikel terlebih dahulu.', 'error');
+        return;
+    }
+    siteDraft.articlesList.unshift({
+        id: 'art-' + Date.now(),
+        title: newArticle.title.trim(),
+        category: newArticle.category,
+        body: newArticle.body.trim(),
+        cover: newArticle.cover || siteDraft.bannerImage,
+        date: new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }),
+    });
+    newArticle.title = '';
+    newArticle.body = '';
+    newArticle.cover = '';
+    await saveWebsiteSettings();
+    showToast('Artikel berhasil diterbitkan dan tampil di halaman /cerita!');
+}
+
+async function removeArticle(idx) {
+    siteDraft.articlesList.splice(idx, 1);
+    await saveWebsiteSettings();
+}
+
 function copyStoreLink() {
     const url = `${window.location.origin}/toko/${myUmkm.value.id}`;
     navigator.clipboard?.writeText(url);
@@ -1664,6 +1755,7 @@ async function saveWebsiteSettings() {
                 storeAddress: siteDraft.storeAddress,
                 articleTitle: siteDraft.articleTitle,
                 articleBody: siteDraft.articleBody,
+                articlesList: siteDraft.articlesList,
                 gallery: siteDraft.gallery,
                 videoUrl: siteDraft.videoUrl,
                 featuredTestimonial: siteDraft.featuredTestimonial,
