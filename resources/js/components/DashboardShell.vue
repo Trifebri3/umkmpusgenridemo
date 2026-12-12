@@ -343,6 +343,7 @@ const roleMenuItems = computed(() => {
             if (activeUmkmMode.value === 'web') {
                 return [
                     { to: '/dasbor-umkm?tab=website', label: 'Layout Website Saya', icon: Palette },
+                    { to: '/dasbor-umkm/artikel', label: 'Tulis Artikel', icon: BookOpen },
                     { to: '/umkm/verifikasi', label: 'Status Verifikasi', icon: FileCheck2 },
                 ];
             }
@@ -361,6 +362,7 @@ const roleMenuItems = computed(() => {
                 { to: '/dasbor-umkm?tab=pelanggan', label: 'Pelanggan', icon: Users },
                 { to: '/dasbor-umkm?tab=keuangan', label: 'Keuangan', icon: Wallet },
                 { to: '/dasbor-umkm?tab=laporan', label: 'Laporan', icon: BarChart3 },
+                { to: '/dasbor-umkm/artikel', label: 'Tulis Artikel', icon: BookOpen },
                 { to: '/dasbor-umkm?tab=bantuan', label: 'Bantuan', icon: HelpCircle },
                 { to: '/umkm/verifikasi', label: 'Status Verifikasi', icon: FileCheck2 },
             ];

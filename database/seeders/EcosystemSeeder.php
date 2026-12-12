@@ -149,7 +149,24 @@ class EcosystemSeeder extends Seeder
                 'testimonials' => [
                     ['author' => 'Andi Pratama', 'city' => 'Jakarta', 'text' => 'Aroma kopinya wangi sekali, terasa bersih dan tidak terlalu asam.'],
                 ],
-                'articles' => [],
+                'articles' => [
+                    [
+                        'id' => 'art-kopi-1',
+                        'title' => 'Panen Raya Kopi Arabika di Bawah Naungan Pinus Gunung Cikuray',
+                        'category' => 'Panen & Produksi',
+                        'date' => '10 Des 2026',
+                        'cover' => '/images/prod-kopi.jpg',
+                        'body' => "Musim panen tahun ini membawa berkah bagi 45 petani hutan anggota KUPS Kopi Lestari di Garut.\n\nDengan sistem agroforestri menanam kopi di bawah tegakan pinus dan alpukat, buah kopi matang lebih lambat sehingga menghasilkan rasa manis alami dan aroma floral yang khas, sekaligus menjaga resapan air lereng Gunung Cikuray.",
+                    ],
+                    [
+                        'id' => 'art-kopi-2',
+                        'title' => 'Cara Kami Menjaga Kualitas Biji Merah Petik Pilihan',
+                        'category' => 'Pelestarian Hutan',
+                        'date' => '02 Des 2026',
+                        'cover' => '/images/promo-petani.jpg',
+                        'body' => "Setiap pagi kelompok tani hanya memetik ceri kopi yang benar-benar merah sempurna. Proses pascapanen dilakukan dengan metode honey dan washed menggunakan air pegunungan jernih sebelum dijemur di rumah pengering bertingkat.",
+                    ],
+                ],
             ],
             [
                 'id' => 'madu-sejahtera',
@@ -178,7 +195,24 @@ class EcosystemSeeder extends Seeder
                 'phone' => '0813-9876-5432',
                 'banner_image' => '/images/prod-madu.jpg',
                 'testimonials' => [],
-                'articles' => [],
+                'articles' => [
+                    [
+                        'id' => 'art-madu-1',
+                        'title' => 'Panen Lestari Madu Kelulut & Apis Dorsata Tanpa Merusak Sarang',
+                        'category' => 'Pelestarian Hutan',
+                        'date' => '09 Des 2026',
+                        'cover' => '/images/prod-madu.jpg',
+                        'body' => "Masyarakat adat di Mantangai Hulu mempraktikkan teknik panen tiris yang hanya mengambil bagian kantong madu matang tanpa mengganggu anakan lebah. Dengan cara ini, koloni lebah tetap kembali bersarang di pohon sialang setiap musim berbunga.",
+                    ],
+                    [
+                        'id' => 'art-madu-2',
+                        'title' => 'Uji Kadar Air & Kemasan Botol Kaca Aman Kirim Nusantara',
+                        'category' => 'Promo & Kegiatan',
+                        'date' => '01 Des 2026',
+                        'cover' => '/images/prod-madu.jpg',
+                        'body' => "Setelah mengikuti pendampingan kemasan PUSGENRI, Madu Hutan Sejahtera kini menggunakan segel induksi dan pelindung honeycomb agar botol kaca tetap aman dikirim ke seluruh Indonesia.",
+                    ],
+                ],
             ],
             [
                 'id' => 'bambu-mandiri',
@@ -207,7 +241,16 @@ class EcosystemSeeder extends Seeder
                 'phone' => '0815-2233-4455',
                 'banner_image' => '/images/prod-bambu.jpg',
                 'testimonials' => [],
-                'articles' => [],
+                'articles' => [
+                    [
+                        'id' => 'art-bambu-1',
+                        'title' => 'Mengubah Bambu Apus Rakyat Menjadi Anyaman Ramah Lingkungan',
+                        'category' => 'Cerita Pengrajin',
+                        'date' => '08 Des 2026',
+                        'cover' => '/images/prod-bambu.jpg',
+                        'body' => "Sebanyak 28 pengrajin desa di Wonosobo mengolah bambu apus yang diawetkan secara alami tanpa bahan kimia keras menjadi keranjang serbaguna dan tempat saji pengganti plastik sekali pakai.",
+                    ],
+                ],
             ],
             [
                 'id' => 'rotan-nusantara',
@@ -236,7 +279,16 @@ class EcosystemSeeder extends Seeder
                 'phone' => '0821-7788-9900',
                 'banner_image' => 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=80',
                 'testimonials' => [],
-                'articles' => [],
+                'articles' => [
+                    [
+                        'id' => 'art-rotan-1',
+                        'title' => 'Ibu-Ibu Pengrajin Palu Menghadirkan Tas Rotan Berdaya Saing Ekspor',
+                        'category' => 'Cerita Pengrajin',
+                        'date' => '06 Des 2026',
+                        'cover' => 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=80',
+                        'body' => "Melalui pemanfaatan hasil hutan bukan kayu (HHBK) rotan yang dipanen selektif, kelompok pengrajin perempuan di Kota Palu kini mampu memproduksi tas rotan handmade dengan jahitan rapi dan lapisan kain tenun lokal.",
+                    ],
+                ],
             ],
             [
                 'id' => 'herbal-rimba',
@@ -263,7 +315,16 @@ class EcosystemSeeder extends Seeder
                 'phone' => '0812-6655-4433',
                 'banner_image' => '/images/prod-kunyit.jpg',
                 'testimonials' => [],
-                'articles' => [],
+                'articles' => [
+                    [
+                        'id' => 'art-herbal-1',
+                        'title' => 'Budidaya Kunyit & Jahe Merah Organik di Sela Tegakan Hutan Jambi',
+                        'category' => 'Panen & Produksi',
+                        'date' => '05 Des 2026',
+                        'cover' => '/images/prod-kunyit.jpg',
+                        'body' => "Tanaman rimpang seperti kunyit dan jahe merah sangat cocok tumbuh di lahan perhutanan sosial. Pengeringan menggunakan oven surya higienis menjaga warna cerah dan kandungan kurkumin tetap tinggi tanpa bahan pengawet.",
+                    ],
+                ],
             ],
             [
                 'id' => 'batik-alam',
@@ -292,7 +353,16 @@ class EcosystemSeeder extends Seeder
                 'phone' => '0818-9900-1122',
                 'banner_image' => 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=900&q=80',
                 'testimonials' => [],
-                'articles' => [],
+                'articles' => [
+                    [
+                        'id' => 'art-batik-1',
+                        'title' => 'Pewarnaan Kain dari Daun Jati, Mahoni, dan Kayu Secang Kulon Progo',
+                        'category' => 'Pelestarian Hutan',
+                        'date' => '11 Des 2026',
+                        'cover' => 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=900&q=80',
+                        'body' => "Batik Alam Nusantara memproduksi kain ecoprint tanpa limbah pewarna sintetis. Setiap helai kain merekam jejak daun jati, lanang, dan kayu secang dari kebun rakyat Desa Jatimulyo yang ramah bagi sungai desa.",
+                    ],
+                ],
             ],
         ];
 

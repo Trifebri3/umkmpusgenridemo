@@ -6,6 +6,7 @@ import PublicHome from './views/public/PublicHome.vue';
 const LoginView = () => import('./views/auth/LoginView.vue');
 const StorefrontView = () => import('./views/public/StorefrontView.vue');
 const UmkmDashboardView = () => import('./views/public/UmkmDashboardView.vue');
+const UmkmArticlesView = () => import('./views/public/UmkmArticlesView.vue');
 const UmkmVerificationView = () => import('./views/public/UmkmVerificationView.vue');
 
 // Dedicated Mode Mentoring Views
@@ -100,6 +101,12 @@ const routes = [
         name: 'umkm-dashboard',
         component: UmkmDashboardView,
         meta: { requiresAuth: true, allowedRoles: ['public'], layout: 'dashboard', pageTitle: 'Kelola Usaha & Produk' },
+    },
+    {
+        path: '/dasbor-umkm/artikel',
+        name: 'umkm-articles',
+        component: UmkmArticlesView,
+        meta: { requiresAuth: true, allowedRoles: ['public'], layout: 'dashboard', pageTitle: 'Tulis Artikel & Cerita' },
     },
 
     // Mode Mentoring Routes (Dedicated Files)
