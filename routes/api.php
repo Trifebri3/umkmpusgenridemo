@@ -47,6 +47,8 @@ Route::prefix('admin-wilayah')->group(function () {
     Route::get('/umkms', [WilayahController::class, 'index']);
     Route::patch('/umkms/{id}/verify', [WilayahController::class, 'verify']);
     Route::patch('/umkms/{id}/assign-mentor', [WilayahController::class, 'assignMentor']);
+    Route::get('/mentors', [WilayahController::class, 'listMentors']);
+    Route::post('/mentors', [WilayahController::class, 'createMentor']);
 });
 
 // 3. Superadmin PUSGENRI Pusat
