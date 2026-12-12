@@ -376,8 +376,8 @@ const roleMenuItems = computed(() => {
         case 'superadmin':
             return [
                 { to: '/command-center?tab=overview', label: 'National Overview', icon: Building2 },
-                { to: '/command-center?tab=intelligence', label: 'UMKM Intelligence', icon: TrendingUp },
-                { to: '/command-center?tab=ai', label: 'AI Intelligence', icon: Sparkles },
+                { to: '/command-center?tab=intelligence', label: 'Analisis Pertumbuhan', icon: TrendingUp },
+                { to: '/command-center?tab=ai', label: 'Analisis & Rekomendasi', icon: Sparkles },
                 { to: '/command-center?tab=actions', label: 'Action Center', icon: ShieldAlert },
                 { to: '/command-center?tab=monitoring', label: 'UMKM Registry', icon: Layers },
                 { to: '/command-center?tab=regions', label: 'Regional Comparison', icon: Compass },

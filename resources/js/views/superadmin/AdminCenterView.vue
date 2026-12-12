@@ -89,7 +89,7 @@
             </div>
         </div>
 
-        <!-- TAB 2: UMKM INTELLIGENCE (TOP GROWING, DECLINING, PRODUCT INTELLIGENCE) -->
+        <!-- TAB 2: ANALISIS PERTUMBUHAN UMKM -->
         <div v-if="activeTab === 'intelligence'" class="space-y-6">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <div class="bg-white rounded-3xl border border-[#E6ECE6] p-6 space-y-3">
@@ -127,7 +127,7 @@
 
             <!-- Product Intelligence -->
             <div class="bg-white rounded-3xl border border-[#E6ECE6] p-6 space-y-4">
-                <h2 class="font-display font-bold text-lg text-[#202820]">Product Intelligence — Produk Terlaris Nasional</h2>
+                <h2 class="font-display font-bold text-lg text-[#202820]">Analisis Produk Terlaris Nasional</h2>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     <div v-for="p in topProducts" :key="p.id" class="p-4 rounded-2xl bg-[#F8FAF7] border border-[#E6ECE6] flex items-center gap-3">
                         <img :src="p.image" :alt="p.name" class="w-14 h-14 rounded-xl object-cover shrink-0" />
@@ -141,11 +141,11 @@
             </div>
         </div>
 
-        <!-- TAB 3: AI BUSINESS INTELLIGENCE & RECOMMENDATION (5-PART STRATEGIC ANALYSIS) -->
+        <!-- TAB 3: ANALISIS STRATEGIS & REKOMENDASI KEBIJAKAN -->
         <div v-if="activeTab === 'ai'" class="space-y-6">
             <div class="bg-gradient-to-r from-[#123D29] to-[#1F5E40] text-white rounded-3xl p-6 sm:p-8 space-y-4 shadow-md">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="px-3 py-1 rounded-full bg-white/15 text-xs font-bold">PUSGENRI STRATEGIC INTELLIGENCE • SIMULASI AI</span>
+                    <span class="px-3 py-1 rounded-full bg-white/15 text-xs font-bold">PUSGENRI ANALYTIC SYSTEM • REKOMENDASI KEBIJAKAN</span>
                     <span class="text-xs text-emerald-200">Cakupan Data: {{ store.umkms.length }} UMKM • {{ periodFilter }}</span>
                 </div>
                 <h2 class="font-display font-extrabold text-2xl">Temuan Utama: Konsentrasi Stok Kritis & Ketimpangan Kesiapan Digital</h2>
@@ -164,7 +164,7 @@
                     </div>
                     <div class="p-4 rounded-2xl bg-white/10 border border-white/15 space-y-1 md:col-span-2">
                         <div class="font-bold text-[#D5A85A] uppercase">4. What Should Be Done (Rekomendasi Tindakan)</div>
-                        <p class="leading-relaxed">Instruksikan Admin Wilayah menugaskan mentor prioritas ke {{ pendingCount }} UMKM tersebut, selenggarakan pelatihan manajemen stok, dan aktifkan pengingat otomatis Buddy AI.</p>
+                        <p class="leading-relaxed">Instruksikan Admin Wilayah menugaskan mentor prioritas ke {{ pendingCount }} UMKM tersebut, selenggarakan pelatihan manajemen stok, dan aktifkan pengingat pembaruan stok berkala.</p>
                     </div>
                     <div class="p-4 rounded-2xl bg-white/10 border border-white/15 space-y-1">
                         <div class="font-bold text-[#D5A85A] uppercase">5. Expected Result</div>
@@ -511,8 +511,8 @@ const newField = reactive({ label: '', type: 'text', required: true });
 
 const sectionTitles = {
     overview: 'National Overview & Geospasial',
-    intelligence: 'UMKM Intelligence — Analisis Pertumbuhan',
-    ai: 'AI Business Intelligence & Strategic Recommendation',
+    intelligence: 'Analisis Pertumbuhan UMKM',
+    ai: 'Analisis Strategis & Rekomendasi Kebijakan',
     actions: 'Action Center — Pusat Tindakan Nasional',
     monitoring: 'National UMKM Registry & Verifikasi',
     regions: 'Regional Performance Management',
