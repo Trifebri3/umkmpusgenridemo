@@ -389,7 +389,11 @@ const roleMenuItems = computed(() => {
             ];
         case 'mentor':
             return [
-                { to: '/mentorship', label: 'Pendampingan UMKM', icon: GraduationCap },
+                { to: '/mentorship', label: 'Beranda Mentor', icon: Home },
+                { to: '/mentorship/binaan', label: 'UMKM Binaan Saya', icon: Users },
+                { to: '/mentorship/konsultasi', label: 'Jadwal & Konsultasi', icon: CalendarPlus },
+                { to: '/mentorship/materi', label: 'Materi Belajar', icon: GraduationCap },
+                { to: '/mentorship/evaluasi', label: 'Evaluasi & Log', icon: TrendingUp },
             ];
         case 'mitra':
             return [

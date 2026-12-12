@@ -49,7 +49,12 @@ const SuperProgramsView = () => import('./views/superadmin/SuperProgramsView.vue
 const SuperCommerceView = () => import('./views/superadmin/SuperCommerceView.vue');
 const SuperUsersView = () => import('./views/superadmin/SuperUsersView.vue');
 const SuperFormBuilderView = () => import('./views/superadmin/SuperFormBuilderView.vue');
-const MentorCenterView = () => import('./views/mentor/MentorCenterView.vue');
+// Dedicated Mentor Views
+const MentorOverviewView = () => import('./views/mentor/MentorOverviewView.vue');
+const MentorUmkmView = () => import('./views/mentor/MentorUmkmView.vue');
+const MentorConsultationsView = () => import('./views/mentor/MentorConsultationsView.vue');
+const MentorMaterialsView = () => import('./views/mentor/MentorMaterialsView.vue');
+const MentorEvaluationsView = () => import('./views/mentor/MentorEvaluationsView.vue');
 const MitraDashboardView = () => import('./views/mitra/MitraDashboardView.vue');
 const MarketplaceView = () => import('./views/buyer/MarketplaceView.vue');
 const ProductDetailView = () => import('./views/buyer/ProductDetailView.vue');
@@ -138,13 +143,12 @@ const routes = [
     { path: '/command-center/pengguna', component: SuperUsersView, meta: { requiresAuth: true, allowedRoles: ['superadmin'], layout: 'dashboard', pageTitle: 'User, Role & Audit' } },
     { path: '/command-center/formulir', component: SuperFormBuilderView, meta: { requiresAuth: true, allowedRoles: ['superadmin'], layout: 'dashboard', pageTitle: 'Form Builder' } },
 
-    // 4. Role: Mentor (Isolated Dashboard Layout)
-    {
-        path: '/mentorship',
-        name: 'mentor-center',
-        component: MentorCenterView,
-        meta: { requiresAuth: true, allowedRoles: ['mentor'], layout: 'dashboard', pageTitle: 'Pendampingan & Konsultasi' },
-    },
+    // 4. Role: Mentor (Dedicated Files per Menu)
+    { path: '/mentorship', name: 'mentor-center', component: MentorOverviewView, meta: { requiresAuth: true, allowedRoles: ['mentor'], layout: 'dashboard', pageTitle: 'Beranda Mentor' } },
+    { path: '/mentorship/binaan', component: MentorUmkmView, meta: { requiresAuth: true, allowedRoles: ['mentor'], layout: 'dashboard', pageTitle: 'UMKM Binaan Saya' } },
+    { path: '/mentorship/konsultasi', component: MentorConsultationsView, meta: { requiresAuth: true, allowedRoles: ['mentor'], layout: 'dashboard', pageTitle: 'Jadwal & Konsultasi' } },
+    { path: '/mentorship/materi', component: MentorMaterialsView, meta: { requiresAuth: true, allowedRoles: ['mentor'], layout: 'dashboard', pageTitle: 'Materi Pembelajaran' } },
+    { path: '/mentorship/evaluasi', component: MentorEvaluationsView, meta: { requiresAuth: true, allowedRoles: ['mentor'], layout: 'dashboard', pageTitle: 'Evaluasi & Log Progres' } },
 
     // 5. Role: Mitra / Investor (Isolated Dashboard Layout)
     {

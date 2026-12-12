@@ -3,6 +3,7 @@ import { store, showToast, persistState } from '../store/ecosystem';
 
 const selectedRegion = ref(store.currentUser.region || 'Jawa');
 const inspectUmkm = ref(null);
+const formFields = ref([]);
 
 const mentorOptions = ref([
     { email: 'mentor@pusgenri.id', name: 'Dr. Hendra Kusuma' },
@@ -24,6 +25,8 @@ export async function loadWilayahMentors(force = false) {
             if (!merged.some((m) => m.email === fallback.email)) merged.push(fallback);
         }
         mentorOptions.value = merged;
+        const fRes = await fetch('/api/verification/fields');
+        if (fRes.ok) formFields.value = (await fRes.json()).fields || [];
         mentorsLoaded = true;
     } catch {
         // Ignore
@@ -104,10 +107,17 @@ export function useWilayahData() {
         showToast(`Laporan Wilayah ${selectedRegion.value} berhasil diunduh!`);
     }
 
+    function resolveFieldLabel(key) {
+        const match = formFields.value.find((f) => f.field_key === key);
+        return match ? match.label : key;
+    }
+
     return {
         selectedRegion,
         inspectUmkm,
         mentorOptions,
+        formFields,
+        resolveFieldLabel,
         regionUmkms,
         provincesInRegion,
         verifiedInRegion,
