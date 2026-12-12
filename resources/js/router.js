@@ -30,6 +30,7 @@ const BuddyAiView = () => import('./views/public/ai/BuddyAiView.vue');
 const LaporanAiView = () => import('./views/public/ai/LaporanAiView.vue');
 const MapExplorerView = () => import('./views/public/MapExplorerView.vue');
 const StoriesView = () => import('./views/public/StoriesView.vue');
+const ArticleDetailView = () => import('./views/public/ArticleDetailView.vue');
 // Dedicated Admin Wilayah Views
 const WilayahOverviewView = () => import('./views/admin-wilayah/WilayahOverviewView.vue');
 const WilayahUmkmView = () => import('./views/admin-wilayah/WilayahUmkmView.vue');
@@ -83,6 +84,7 @@ const routes = [
     { path: '/umkm', name: 'umkm-list', component: PublicHome, props: { scrollTo: 'umkm' } },
     { path: '/toko/:id', name: 'storefront', component: StorefrontView, meta: { layout: 'storefront' } },
     { path: '/cerita', name: 'stories', component: StoriesView },
+    { path: '/cerita/:id', name: 'article-detail', component: ArticleDetailView },
     { path: '/peta', name: 'map-explorer', component: MapExplorerView },
     { path: '/katalog', name: 'katalog', component: MarketplaceView },
     { path: '/promo', name: 'promo', component: MarketplaceView, props: { promoOnly: true } },
