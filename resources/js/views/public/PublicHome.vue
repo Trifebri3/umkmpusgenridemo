@@ -359,11 +359,34 @@
                     class="bg-white rounded-2xl border border-[#E6ECE6] overflow-hidden hover:shadow-md transition-shadow flex flex-col cursor-pointer"
                     @click="$router.push(`/toko/${umkm.id}`)"
                 >
-                    <div class="h-36 relative bg-[#E6F0E6]">
-                        <img :src="umkm.bannerImage" :alt="umkm.name" class="w-full h-full object-cover" />
-                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-semibold bg-white/95 text-[#164B32] shadow-sm">
-                            {{ umkm.province }}
-                        </span>
+                    <div
+                        class="h-40 relative overflow-hidden p-4 flex flex-col justify-between text-white"
+                        :style="{
+                            background: `linear-gradient(135deg, ${umkm.brandColor || '#164B32'} 0%, #0F2E1F 100%)`,
+                        }"
+                    >
+                        <div class="absolute -right-6 -bottom-6 w-28 h-28 rounded-full bg-white/10 pointer-events-none"></div>
+                        <div class="absolute right-8 -top-8 w-20 h-20 rounded-full bg-white/5 pointer-events-none"></div>
+
+                        <div class="relative z-10 flex items-center justify-between gap-2">
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/95 text-[#164B32] shadow-sm">
+                                {{ umkm.province }}
+                            </span>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-black/25 text-white/90 backdrop-blur-sm">
+                                {{ umkm.template || 'Official Store' }}
+                            </span>
+                        </div>
+
+                        <div class="relative z-10 flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-xl bg-white/95 text-[#164B32] font-display font-extrabold text-sm flex items-center justify-center shrink-0 shadow-sm">
+                                {{ (umkm.name || 'UM').split(' ').slice(0, 2).map((w) => w[0]).join('').toUpperCase() }}
+                            </div>
+                            <div class="min-w-0">
+                                <div class="text-[10px] uppercase tracking-wider text-white/75 font-semibold">Banner Toko Resmi</div>
+                                <div class="font-display font-bold text-base leading-tight truncate">{{ umkm.name }}</div>
+                                <div class="text-[11px] text-emerald-200 truncate">{{ umkm.subdomain }}</div>
+                            </div>
+                        </div>
                     </div>
                     <div class="p-5 flex-1 flex flex-col justify-between">
                         <div>
