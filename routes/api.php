@@ -54,6 +54,7 @@ Route::prefix('admin-wilayah')->group(function () {
 // 3. Superadmin PUSGENRI Pusat
 Route::prefix('superadmin')->group(function () {
     Route::get('/summary', [PusatController::class, 'summary']);
+    Route::get('/users', [PusatController::class, 'users']);
 });
 
 // 4. Mentor
